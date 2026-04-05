@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v \"^/c/personal/control-cash/control-cash-backend/src/app/use-cases$\")",
+      "Bash(wc -l /c/personal/control-cash/control-cash-backend/__tests__/**/*.ts)",
+      "Bash(xargs wc:*)",
+      "Bash(npx vitest:*)"
+    ]
+  }
+}

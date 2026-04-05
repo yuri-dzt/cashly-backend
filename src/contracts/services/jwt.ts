@@ -1,6 +1,7 @@
 export type JwtPayloadProps = {
   account_id: string;
   account_type: string;
+  organization_id?: string;
 };
 
 export interface IJwtService {

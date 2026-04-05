@@ -26,6 +26,7 @@ export class LoginUseCase {
       const access_token = this.jwtService.sign({
         account_id: userExist.account_id,
         account_type: userExist.account_type,
+        organization_id: userExist.organization_id,
       })
 
       return {

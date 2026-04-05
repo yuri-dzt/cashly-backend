@@ -27,11 +27,11 @@ export class SystemOperator extends Account<ISystemOperator> {
   }
 
   public update({ name, email, password, is_active, role }: UpdateSystemOperatorProps) {
-    if (name) this.props.name = name
-    if (email) this.props.email = email
-    if (password) this.props.password = password
+    if (name !== undefined) this.props.name = name
+    if (email !== undefined) this.props.email = email
+    if (password !== undefined) this.props.password = password
     if (is_active !== undefined) this.props.is_active = is_active
-    if (role) this.props.role = role
+    if (role !== undefined) this.props.role = role
 
     this.props.updated_at = Date.now()
   }

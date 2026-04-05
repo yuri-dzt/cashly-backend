@@ -1,24 +1,42 @@
 import { prisma } from "../../../shared/prisma/client";
 import { PrismaError } from "../../../shared/prisma/error";
+import { logger } from "../../logger";
 import { SystemOperatorRole } from "../../../domain/entities/system-operator/enum";
+import { UserRole } from "../../../domain/entities/user/enum";
 import { FindByAccountResponse, IAccountRepository } from "../../../contracts/repositories/account";
 
 export class PrismaAccountRepository implements IAccountRepository {
   async findByEmail(email: string): Promise<FindByAccountResponse | undefined> {
     try {
-      const result = await prisma.systemOperator.findUnique({
+      const systemOperator = await prisma.systemOperator.findUnique({
         where: { email }
       });
 
-      return result ? {
-        account_id: result.id,
-        account_type: result.role as SystemOperatorRole,
-        account_password: result.password
-      } : undefined
+      if (systemOperator) {
+        return {
+          account_id: systemOperator.id,
+          account_type: systemOperator.role as SystemOperatorRole,
+          account_password: systemOperator.password
+        }
+      }
+
+      const user = await prisma.user.findUnique({
+        where: { email }
+      });
+
+      if (user) {
+        return {
+          account_id: user.id,
+          account_type: user.role as UserRole,
+          account_password: user.password,
+          organization_id: user.organization_id
+        }
+      }
+
+      return undefined
     } catch (err) {
-      console.log((err as PrismaError).message);
+      logger.error((err as PrismaError).message);
       return undefined
     }
   }
-
 }

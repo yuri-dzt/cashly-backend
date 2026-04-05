@@ -1,5 +1,6 @@
 import { prisma } from "../../../shared/prisma/client";
 import { PrismaError } from "../../../shared/prisma/error";
+import { logger } from "../../logger";
 import { SystemOperatorMapper } from "../../../contracts/mappers/system-operator";
 import { SystemOperatorRole } from "../../../domain/entities/system-operator/enum";
 import { ISystemOperatorRepository } from "../../../contracts/repositories/system-operator";
@@ -51,7 +52,7 @@ export class PrismaSystemOperatorRepository implements ISystemOperatorRepository
       }) : undefined
 
     } catch (err) {
-      console.log((err as PrismaError).message);
+      logger.error((err as PrismaError).message);
       return undefined
     }
   }
@@ -68,7 +69,7 @@ export class PrismaSystemOperatorRepository implements ISystemOperatorRepository
         updated_at: result.updated_at ? result.updated_at : null
       }) : undefined
     } catch (err) {
-      console.log((err as PrismaError).message);
+      logger.error((err as PrismaError).message);
       return undefined
     }
   }
@@ -88,7 +89,7 @@ export class PrismaSystemOperatorRepository implements ISystemOperatorRepository
         updated_at: system_operator.updated_at ? system_operator.updated_at : null
       }))
     } catch (err) {
-      console.log((err as PrismaError).message)
+      logger.error((err as PrismaError).message)
       return []
     }
   }

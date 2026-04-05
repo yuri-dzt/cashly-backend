@@ -1,7 +1,7 @@
-# CONTROL CA$H — Mini ERP Financeiro SaaS
+# CASHLY — Mini ERP Financeiro SaaS
 ## 📌 Visão Geral
 
-O **CONTROL CA$H** é um **mini ERP financeiro SaaS multi-tenant**, desenvolvido para ajudar empresas a controlarem **clientes, vendas, receitas e despesas** de forma simples, organizada e escalável.
+O **CASHLY** é um **mini ERP financeiro SaaS multi-tenant**, desenvolvido para ajudar empresas a controlarem **clientes, vendas, receitas e despesas** de forma simples, organizada e escalável.
 
 O foco do produto é:
 * controle financeiro centralizado
@@ -311,7 +311,7 @@ Essas despesas geram automaticamente registros em Expense.
 
 ### 📌 Status do Projeto
 
-O CONTROL CA$H está em desenvolvimento ativo, começando por um MVP funcional e evoluindo de forma incremental, com foco em:
+O CASHLY está em desenvolvimento ativo, começando por um MVP funcional e evoluindo de forma incremental, com foco em:
 
 * controle financeiro básico
 * multi-tenancy

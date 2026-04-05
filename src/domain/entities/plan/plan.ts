@@ -62,10 +62,10 @@ export class Plan {
   }
 
   public update({ name, price, max_users, max_contacts, is_active }: UpdatePlanProps) {
-    if (name) this.props.name = name
-    if (price) this.props.price = price
-    if (max_users) this.props.max_users = max_users
-    if (max_contacts) this.props.max_contacts = max_contacts
+    if (name !== undefined) this.props.name = name
+    if (price !== undefined) this.props.price = price
+    if (max_users !== undefined) this.props.max_users = max_users
+    if (max_contacts !== undefined) this.props.max_contacts = max_contacts
     if (is_active !== undefined) this.props.is_active = is_active
 
     this.props.updated_at = Date.now()

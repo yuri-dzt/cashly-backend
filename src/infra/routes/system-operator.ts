@@ -40,7 +40,7 @@ route.post('/system-operators/first', async (req: Request<any, any, CreateFirstS
       return res.status(400).json({ errors: formattedErrors });
     }
 
-    return res.status(500).json({ message: (err as Error).message });
+    return res.status(500).json({ message: "Erro interno do servidor" });
   }
 })
 
@@ -67,7 +67,7 @@ route.post('/system-operators', authorizeSuperAdminMiddleware, async (req: Reque
       return res.status(400).json({ errors: formattedErrors });
     }
 
-    return res.status(500).json({ message: (err as Error).message });
+    return res.status(500).json({ message: "Erro interno do servidor" });
   }
 })
 
@@ -97,7 +97,7 @@ route.patch('/system-operators/:id', authorizeAdminRolesMiddleware, async (req: 
       return res.status(400).json({ errors: formattedErrors });
     }
 
-    return res.status(500).json({ message: (err as Error).message });
+    return res.status(500).json({ message: "Erro interno do servidor" });
   }
 })
 
@@ -114,7 +114,7 @@ route.delete('/system-operators/:id', authorizeSuperAdminMiddleware, async (req:
 
     return res.status(response.status_code).json(response.body)
   } catch (err) {
-    return res.status(500).json({ message: (err as Error).message });
+    return res.status(500).json({ message: "Erro interno do servidor" });
   }
 })
 
@@ -134,7 +134,7 @@ route.get('/system-operators', authorizeAdminRolesMiddleware, async (req: Reques
 
     return res.status(response.status_code).json(response.body)
   } catch (err) {
-    return res.status(500).json({ message: (err as Error).message });
+    return res.status(500).json({ message: "Erro interno do servidor" });
   }
 })
 
